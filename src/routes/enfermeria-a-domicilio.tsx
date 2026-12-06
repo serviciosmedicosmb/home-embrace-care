@@ -1,3 +1,4 @@
+import { trackWhatsAppEvent } from "@/lib/googleAds";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { MessageCircle, Phone, ShieldCheck, HeartPulse, MapPin, Bandage, Activity, Home, Plus, Minus, FlaskConical, Scissors, ShieldPlus, HandHeart } from "lucide-react";
@@ -210,6 +211,7 @@ function EnfermeriaDomicilioPage() {
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const msg = `Hola, solicito enfermería a domicilio.%0A%0ANombre: ${form.nombre}%0ATeléfono: ${form.telefono}%0AServicio: ${form.servicio}%0AMensaje: ${form.mensaje}`;
+    trackWhatsAppEvent("form");
     window.open(`https://wa.me/56982752313?text=${msg}`, "_blank");
   };
 

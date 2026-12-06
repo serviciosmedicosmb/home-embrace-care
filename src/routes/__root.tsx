@@ -10,6 +10,8 @@ import {
 import type { ErrorComponentProps } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
+import { useEffect } from "react";
+import { trackWhatsAppEvent } from "@/lib/googleAds";
 
 function NotFoundComponent() {
   return (
@@ -105,8 +107,11 @@ function RootShell({ children }: { children: React.ReactNode }) {
   dangerouslySetInnerHTML={{
     __html: `window.dataLayer = window.dataLayer || [];
 window.gtag = function(){window.dataLayer.push(arguments);}
+window.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+window.gtag('set', { allow_google_signals: false, allow_ad_personalization_signals: false });
 window.gtag('js', new Date());
-window.gtag('config', 'AW-18197430103');`,
+window.gtag('config', 'AW-18197430103');
+window.gtag('config', 'G-K8RQSCW7CE', { allow_google_signals: false, allow_ad_personalization_signals: false });`,
   }}
 />
       </head>
@@ -120,6 +125,21 @@ window.gtag('config', 'AW-18197430103');`,
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const target = e.target as Element | null;
+      const a = target?.closest?.('a[href*="wa.me"]');
+      if (!a) return;
+      let location = "content";
+      if (a.closest("header")) location = "header";
+      else if (a.closest("footer")) location = "footer";
+      else if (a.getAttribute("aria-label") === "WhatsApp atención inmediata") location = "floating";
+      trackWhatsAppEvent(location);
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

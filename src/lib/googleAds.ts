@@ -16,3 +16,13 @@ export function trackWhatsAppClick() {
     send_to: GOOGLE_ADS_WHATSAPP_CONVERSION,
   });
 }
+
+/** GA4 event: only generic, non-identifying parameters. */
+export function trackWhatsAppEvent(linkLocation: string) {
+  if (typeof window === "undefined") return;
+  if (typeof window.gtag !== "function") return;
+  window.gtag("event", "whatsapp_click", {
+    link_location: linkLocation,
+    page_path: window.location.pathname,
+  });
+}
