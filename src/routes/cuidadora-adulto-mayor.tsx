@@ -1,6 +1,6 @@
 import { trackWhatsAppEvent } from "@/lib/googleAds";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   MessageCircle,
   Phone,
@@ -23,6 +23,7 @@ import {
   Sparkles,
   HandHeart,
   CheckCircle2,
+  Clock,
 } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -74,11 +75,12 @@ function ClockNumberIcon({ hours }: { hours: 12 | 24 }) {
   );
 }
 
-type Item = { title: string; desc: string; icon: ReactNode };
+type Item = { title: string; desc: string; icon: ReactNode; id?: string };
 
 const services: Item[] = [
-  { title: "Turnos de 12 horas", desc: "Cuidados y supervisión durante el día o la noche según las necesidades del paciente.", icon: <ClockNumberIcon hours={12} /> },
-  { title: "Turnos de 24 horas", desc: "Acompañamiento continuo para pacientes que requieren atención permanente.", icon: <ClockNumberIcon hours={24} /> },
+  { id: "por-horas", title: "Cuidadoras por horas", desc: "Servicio flexible de cuidado y acompañamiento a domicilio para adultos mayores, adaptado a las necesidades de cada familia.", icon: <Clock className="h-12 w-12" /> },
+  { id: "turnos-12-horas", title: "Turnos de 12 horas", desc: "Cuidados y supervisión durante el día o la noche según las necesidades del paciente.", icon: <ClockNumberIcon hours={12} /> },
+  { id: "turnos-24-horas", title: "Turnos de 24 horas", desc: "Acompañamiento continuo para pacientes que requieren atención permanente.", icon: <ClockNumberIcon hours={24} /> },
   { title: "Adultos mayores autovalentes", desc: "Apoyo en actividades cotidianas y acompañamiento para mantener la independencia.", icon: <Users className="h-12 w-12" /> },
   { title: "Dependencia parcial", desc: "Asistencia en tareas específicas y supervisión diaria.", icon: <HandHeart className="h-12 w-12" /> },
   { title: "Pacientes postrados", desc: "Cuidados integrales para personas con movilidad reducida o permanencia en cama.", icon: <Bed className="h-12 w-12" /> },
@@ -140,6 +142,26 @@ function CuidadoraAdultoMayorPage() {
     window.open(`https://wa.me/56982752313?text=${msg}`, "_blank");
   };
 
+  useEffect(() => {
+    const go = (smooth: boolean) => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      if (!id) return;
+      const el = document.getElementById(id);
+      if (!el) return;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ behavior: smooth && !reduce ? "smooth" : "auto", block: "start" });
+    };
+    const t1 = window.setTimeout(() => go(true), 50);
+    const t2 = window.setTimeout(() => go(false), 600);
+    const onHash = () => go(true);
+    window.addEventListener("hashchange", onHash);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.removeEventListener("hashchange", onHash);
+    };
+  }, []);
+
   const trustItems = [
     "Personal capacitado y seleccionado",
     "Turnos de 12 y 24 horas",
@@ -181,7 +203,7 @@ function CuidadoraAdultoMayorPage() {
         </section>
 
         {/* SERVICES */}
-        <section className="py-20 md:py-28 bg-surface">
+        <section id="servicios" className="scroll-mt-24 py-20 md:py-28 bg-surface">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
             <div className="text-center max-w-2xl mx-auto">
               <p className="text-sm font-semibold text-brand uppercase tracking-wider">Servicios</p>
@@ -190,7 +212,7 @@ function CuidadoraAdultoMayorPage() {
             </div>
             <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {services.map((s) => (
-                <article key={s.title} className="card-premium p-6 text-center">
+                <article key={s.title} id={s.id} className="card-premium p-6 text-center scroll-mt-24">
                   <IconBox>{s.icon}</IconBox>
                   <h3 className="mt-6 text-base font-display font-bold text-brand-deep">{s.title}</h3>
                   <p className="mt-2 text-ink text-sm leading-relaxed">{s.desc}</p>
@@ -286,7 +308,7 @@ function CuidadoraAdultoMayorPage() {
         </section>
 
         {/* FAQ */}
-        <section className="py-20 md:py-28 bg-surface">
+        <section id="preguntas-frecuentes" className="scroll-mt-24 py-20 md:py-28 bg-surface">
           <div className="mx-auto max-w-3xl px-5 lg:px-8">
             <div className="text-center">
               <p className="text-sm font-semibold text-brand uppercase tracking-wider">Preguntas frecuentes</p>
@@ -344,7 +366,7 @@ function CuidadoraAdultoMayorPage() {
         </section>
 
         {/* FINAL CTA + FORM */}
-        <section id="contacto" className="py-20 md:py-28 bg-brand-deep relative overflow-hidden">
+        <section id="contacto" className="scroll-mt-24 py-20 md:py-28 bg-brand-deep relative overflow-hidden">
           <div className="absolute -top-32 -left-32 h-96 w-96 rounded-full bg-[color:var(--brand)]/30 blur-3xl" aria-hidden />
           <div className="absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-[color:var(--brand)]/20 blur-3xl" aria-hidden />
           <div className="relative mx-auto max-w-6xl px-5 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
