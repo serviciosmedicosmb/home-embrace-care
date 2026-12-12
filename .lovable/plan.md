@@ -12,7 +12,7 @@
 2. `id="turnos-12-horas"` e `id="turnos-24-horas"` en sus tarjetas respectivas (campo `id` opcional en la lista de servicios).
 3. `id="preguntas-frecuentes"` en la sección de preguntas.
 4. `#contacto` se conserva tal cual.
-5. `#por-horas`: pendiente de tu decisión (ver abajo); no se crea contenido sin aprobación.
+5. `#por-horas`: nueva tarjeta "Cuidadoras por horas" en la cuadrícula de servicios, antes de "Turnos de 12 horas", con el mismo estilo e icono de reloj de la línea actual. Usará exactamente el texto que entregues; no se añaden precios ni condiciones.
 6. Desfase del encabezado: clase `scroll-mt-24` en cada elemento con ancla (no cambia el aspecto).
 7. Desplazamiento suave y apertura directa: un pequeño efecto en la página que, al cargar o cambiar el hash, busca el elemento y hace `scrollIntoView({ behavior: "smooth" })` (instantáneo si el usuario prefiere movimiento reducido), con reintento breve tras la hidratación para URLs abiertas desde Google Ads, pestaña nueva o recarga.
 
@@ -25,7 +25,7 @@ Diseño, textos, otras páginas, rutas, `FloatingWhatsApp.tsx`, `src/lib/googleA
 - https://serviciosmedicosmb.com/cuidadora-adulto-mayor#servicios
 - https://serviciosmedicosmb.com/cuidadora-adulto-mayor#preguntas-frecuentes
 - https://serviciosmedicosmb.com/cuidadora-adulto-mayor#contacto
-- #por-horas según tu decisión.
+- https://serviciosmedicosmb.com/cuidadora-adulto-mayor#por-horas
 
 ## Validación
 Navegador a 390 px, 768 px y 1280 px: abrir cada URL con ancla en carga directa y recarga, comprobar que el título queda visible bajo el encabezado, y que el botón de WhatsApp sigue abriendo el número correcto y disparando la conversión existente una sola vez. Compilación y TypeScript.
