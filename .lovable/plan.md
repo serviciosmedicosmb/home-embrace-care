@@ -12,7 +12,7 @@
 2. `id="turnos-12-horas"` e `id="turnos-24-horas"` en sus tarjetas respectivas (campo `id` opcional en la lista de servicios).
 3. `id="preguntas-frecuentes"` en la sección de preguntas.
 4. `#contacto` se conserva tal cual.
-5. `#por-horas`: nueva tarjeta "Cuidadoras por horas" en la cuadrícula de servicios, antes de "Turnos de 12 horas", con el mismo estilo e icono de reloj de la línea actual. Usará exactamente el texto que entregues; no se añaden precios ni condiciones.
+5. `#por-horas`: nueva tarjeta "Cuidadoras por horas" en la cuadrícula de servicios, antes de "Turnos de 12 horas", con el mismo estilo e icono de reloj de la línea actual. Descripción exacta: "Servicio flexible de cuidado y acompañamiento a domicilio para adultos mayores, adaptado a las necesidades de cada familia."; no se añaden precios ni condiciones.
 6. Desfase del encabezado: clase `scroll-mt-24` en cada elemento con ancla (no cambia el aspecto).
 7. Desplazamiento suave y apertura directa: un pequeño efecto en la página que, al cargar o cambiar el hash, busca el elemento y hace `scrollIntoView({ behavior: "smooth" })` (instantáneo si el usuario prefiere movimiento reducido), con reintento breve tras la hidratación para URLs abiertas desde Google Ads, pestaña nueva o recarga.
 
