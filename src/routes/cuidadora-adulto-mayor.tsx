@@ -1,4 +1,4 @@
-import { trackWhatsAppEvent } from "@/lib/googleAds";
+import { trackWhatsAppEvent, trackWhatsAppClick } from "@/lib/googleAds";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import {
@@ -139,6 +139,7 @@ function CuidadoraAdultoMayorPage() {
     e.preventDefault();
     const msg = `Hola, solicito cuidadora de adulto mayor.%0A%0ANombre: ${form.nombre}%0ATeléfono: ${form.telefono}%0AServicio: ${form.servicio}%0AMensaje: ${form.mensaje}`;
     trackWhatsAppEvent("form");
+    trackWhatsAppClick();
     window.open(`https://wa.me/56982752313?text=${msg}`, "_blank");
   };
 

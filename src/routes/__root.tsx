@@ -11,7 +11,8 @@ import type { ErrorComponentProps } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
 import { useEffect } from "react";
-import { trackWhatsAppEvent } from "@/lib/googleAds";
+import { trackWhatsAppEvent, trackWhatsAppClick } from "@/lib/googleAds";
+import { WHATSAPP_NUMBER } from "@/lib/contact";
 
 function NotFoundComponent() {
   return (
@@ -129,13 +130,22 @@ function RootComponent() {
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const target = e.target as Element | null;
-      const a = target?.closest?.('a[href*="wa.me"]');
+      const a = target?.closest?.('a[href*="wa.me"]') as HTMLAnchorElement | null;
       if (!a) return;
+      let isBusiness = false;
+      try {
+        const u = new URL(a.href);
+        isBusiness = u.hostname === "wa.me" && u.pathname.replace(/\//g, "") === WHATSAPP_NUMBER;
+      } catch {
+        isBusiness = false;
+      }
+      if (!isBusiness) return;
       let location = "content";
       if (a.closest("header")) location = "header";
       else if (a.closest("footer")) location = "footer";
       else if (a.getAttribute("aria-label") === "WhatsApp atención inmediata") location = "floating";
       trackWhatsAppEvent(location);
+      trackWhatsAppClick();
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
